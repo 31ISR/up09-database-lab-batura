@@ -15,6 +15,14 @@ app.use((req, res, next) => {
     next()
 })
 
+const clubsRouter = require("./routes/clubs")
+const pcsRouter = require("./routes/pcs")
+const sessionsRouter = require("./routes/sessions")
+
+app.use("/api/clubs", clubsRouter)
+app.use("/api/pcs", pcsRouter)
+app.use("/api/sessions", sessionsRouter)
+
 app.get("/api", (req, res) => {
     res.json({ message: "Service is healthy" })
 })
